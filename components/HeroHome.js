@@ -52,7 +52,7 @@ export default function HeroHome() {
 
       <motion.div className="container hero__inner" style={{ y: contentY, opacity: fade }}>
         <motion.div style={{ x: fgMx, y: fgMy }} className="hero__float">
-        <ImageHeading as="h1" onLoad src="/images/brands.png" alt={hero.title} width={1374} height={341}
+        <ImageHeading as="h1" onLoad src="/images/brands.png" alt={`${site.fullName}: ${hero.title}`} width={1374} height={341}
           className="hero__brands" delay={0.3} />
         <motion.div className="hero__tagline" aria-hidden="true"
           initial={{ opacity: 0, scaleX: 1.35, filter: "blur(6px)" }}

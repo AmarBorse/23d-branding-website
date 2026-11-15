@@ -1,3 +1,4 @@
+import { seo } from "@/lib/seo";
 import { about } from "@/content/about";
 import { getTeam } from "@/lib/data";
 import AboutHero from "@/components/AboutHero";
@@ -8,7 +9,12 @@ import LineDraw from "@/components/LineDraw";
 import TeamSlider from "@/components/TeamSlider";
 import CtaSpotlight from "@/components/CtaSpotlight";
 
-export const metadata = { title: "About" };
+export const metadata = {
+  title: seo.pages.about.title,
+  description: seo.pages.about.description,
+  alternates: { canonical: "/about" },
+  openGraph: { title: `${seo.pages.about.title} | 23D Branding`, description: seo.pages.about.description, url: "/about" },
+};
 
 export const revalidate = 300; // also refreshed right away when the admin saves
 

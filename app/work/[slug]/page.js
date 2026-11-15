@@ -13,7 +13,14 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const p = await getProjectBySlug(params.slug);
-  return p ? { title: p.title, description: p.description, openGraph: { images: [p.hero] } } : {};
+  if (!p) return {};
+  const description = p.description || `${p.name || p.title}: a project by 23D Branding, Nashik.`;
+  return {
+    title: `${p.title || p.name} – ${p.caption || "Project"}`,
+    description,
+    alternates: { canonical: `/work/${p.slug}` },
+    openGraph: { title: `${p.title || p.name} | 23D Branding`, description, url: `/work/${p.slug}`, images: p.hero ? [{ url: p.hero }] : undefined },
+  };
 }
 
 // Project page: title, main image, short description, then all the brand boards.

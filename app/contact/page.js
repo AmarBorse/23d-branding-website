@@ -1,9 +1,15 @@
+import { seo } from "@/lib/seo";
 import { site } from "@/content/site";
 import FadeIn from "@/components/FadeIn";
 import ContactForm from "@/components/ContactForm";
 import SocialIcon from "@/components/SocialIcon";
 
-export const metadata = { title: "Contact" };
+export const metadata = {
+  title: seo.pages.contact.title,
+  description: seo.pages.contact.description,
+  alternates: { canonical: "/contact" },
+  openGraph: { title: `${seo.pages.contact.title} | 23D Branding`, description: seo.pages.contact.description, url: "/contact" },
+};
 
 export default function Contact() {
   return (
