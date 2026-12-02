@@ -37,12 +37,15 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // pages whose hero is light: the header uses dark text there until you scroll
+  const lightHero = pathname === "/festival-posts";
+
   const isActive = (href) => pathname === href || (href !== "/" && pathname.startsWith(href));
 
   return (
     <>
       <motion.header
-        className={`${s.header} ${floating && !open ? s.floating : ""} ${hidden && !open ? s.hidden : ""}`}
+        className={`${s.header} ${floating && !open ? s.floating : ""} ${hidden && !open ? s.hidden : ""} ${lightHero && !floating && !open ? s.light : ""}`}
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.1 }}

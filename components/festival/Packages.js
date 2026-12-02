@@ -8,8 +8,10 @@ export default function Packages({ packages, whatsapp }) {
     <div className={`fpkgs fpkgs--${Math.min(packages.length, 3)}`}>
       {packages.map((p, i) => {
         const msg = `Hi 23D Branding, I'm interested in the ${p.name}${p.period ? ` (${p.period})` : ""} for festival posts.`;
-        const wa = whatsappLink(whatsapp, msg);
         const contact = `/contact?service=${encodeURIComponent("Social Media")}&message=${encodeURIComponent(msg)}`;
+        // until a WhatsApp number is saved in the admin panel, this opens the Contact page instead
+        const wa = whatsappLink(whatsapp, msg) || `/contact?service=${encodeURIComponent("Social Media")}&message=${encodeURIComponent(`${msg} Please contact me on WhatsApp.`)}`;
+        const waExternal = wa.startsWith("http");
         return (
           <FadeIn key={p.id || i} delay={i * 0.12} className={`fpkg ${p.featured ? "fpkg--featured" : ""}`}>
             {p.featured && <span className="fpkg__badge">Most popular</span>}
@@ -33,11 +35,9 @@ export default function Packages({ packages, whatsapp }) {
               {p.note && <p className="fpkg__note">{p.note}</p>}
               <div className="fpkg__actions">
                 <a href={contact} className="btn btn--green">I&apos;m interested</a>
-                {wa && (
-                  <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn--wa">
-                    <WhatsAppIcon size={18} /> Send WhatsApp
-                  </a>
-                )}
+                <a href={wa} {...(waExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="btn btn--wa">
+                  <WhatsAppIcon size={18} /> Send WhatsApp
+                </a>
               </div>
             </div>
           </FadeIn>

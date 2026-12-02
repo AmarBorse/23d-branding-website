@@ -44,3 +44,12 @@ export const festivalDefaults = {
   // { id, image, title, group: "sample" | "custom" }
   posts: [],
 };
+
+// Shown in the hero background and intro cards until festival posts are uploaded in the admin panel.
+export const festivalFallbackImages = [
+  "/images/work/social-nirmitee.jpg", "/images/work/web-little-sukis-mobile.jpg", "/images/work/social-ridhi.jpg",
+  "/images/work/brand-sj-finvest.jpg", "/images/work/web-divyachetna-mobile.jpg", "/images/work/social-dhiraj-salunkhe.jpg",
+  "/images/work/packaging-blanc-play.jpg", "/images/work-design-harmony.jpg", "/images/work/brand-design-atelier.jpg",
+  "/images/work/web-design-atelier-mobile.jpg", "/images/work-aditya-enterprises.jpg", "/images/work/brochure-real-estate.jpg",
+  "/images/work-vck-associates.jpg", "/images/service-social.jpg",
+].map((image, i) => ({ id: `fb${i}`, image, title: "" }));

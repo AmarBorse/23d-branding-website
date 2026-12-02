@@ -90,3 +90,16 @@
 @media (prefers-reduced-motion: reduce) {
   .side, .nav, .link, .logo img, .cta { transition: none; }
 }
+
+/* light-hero pages (e.g. Festival Posts): black logo, dark links and button */
+.light { color: #111; }
+.light .logo img { filter: invert(1); }
+.light .link { color: #111; }
+.light .link:hover, .light .active { color: var(--accent); }
+.light .divider { background: #111; }
+.light .nav .toggle { color: #111; }
+.light .nav .toggle:hover { background: rgba(0,0,0,.06); }
+.light .cta { background: transparent; color: #111; border-color: #111; }
+.light .cta:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.light .mobileToggle, .light .burger { background: rgba(255,255,255,.85); border-color: rgba(0,0,0,.12); color: #111; }
+.light .burger span { background: #111; }
