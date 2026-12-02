@@ -13,7 +13,19 @@ export default function ContactForm() {
   const [sent, setSent] = useState(false); // "saved" | "email" | false
   const [sending, setSending] = useState(false);
   const shownAt = useRef(0);
-  useEffect(() => { shownAt.current = Date.now(); }, []);
+  useEffect(() => {
+    shownAt.current = Date.now();
+    // links like /contact?service=Social%20Media&message=... fill in the form
+    const q = new URLSearchParams(window.location.search);
+    const service = q.get("service"), message = q.get("message");
+    if (service || message) {
+      setForm((f) => ({
+        ...f,
+        needs: service && needs.includes(service) && !f.needs.includes(service) ? [...f.needs, service] : f.needs,
+        message: message ? message.slice(0, 1000) : f.message,
+      }));
+    }
+  }, []);
 
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
   const toggleNeed = (n) => set("needs", form.needs.includes(n) ? form.needs.filter((x) => x !== n) : [...form.needs, n]);

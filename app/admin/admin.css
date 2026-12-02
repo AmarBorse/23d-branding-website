@@ -143,3 +143,26 @@
   .adm-enq__body { padding-left: 1rem; }
   .adm-search { min-width: 0; width: 100%; }
 }
+
+/* festival posts */
+.adm-link { color: #2e7d4f; text-decoration: underline; }
+.adm-top--tight { margin-bottom: .4rem; align-items: center; }
+.adm-top--tight h2 { margin: 0; }
+.adm-pkg { border: 1px solid var(--line); border-radius: 12px; padding: 1rem; background: #fafbfa; }
+.adm-grid2--tight { gap: 0 .8rem; }
+.adm-price { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; background: #fff; padding-left: .8rem; }
+.adm-price b { color: var(--muted); }
+.adm-price input { border: 0 !important; outline: none !important; font-size: 1.2rem; font-weight: 700; }
+.adm-fgroup { margin-top: 1.4rem; }
+.adm-fgroup h3 { font-size: 1rem; font-weight: 700; margin-bottom: .6rem; display: flex; gap: .5rem; align-items: center; }
+.adm-fposts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .8rem; }
+.adm-fposts li { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+.adm-fposts img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: #eee; }
+.adm-fposts__title { width: 100%; border: 0; border-bottom: 1px solid var(--line); padding: .5rem .6rem; font: inherit; font-size: .85rem; }
+.adm-fposts__title:focus { outline: 2px solid color-mix(in srgb, var(--a) 40%, transparent); }
+.adm-fposts__tools { display: flex; gap: .3rem; padding: .4rem; align-items: center; }
+.adm-fposts__tools select { flex: 1; min-width: 0; height: 34px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: .8rem; background: #fff; }
+.adm-savebar { position: sticky; bottom: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 1rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 30px -14px rgba(0,0,0,.3); }
+.adm-savebar span { color: var(--muted); font-size: .9rem; }
+.adm-savebar.is-dirty { border-color: var(--a); }
+.adm-savebar.is-dirty span { color: #2e7d4f; font-weight: 600; }

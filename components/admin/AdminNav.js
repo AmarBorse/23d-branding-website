@@ -24,6 +24,7 @@ export default function AdminNav() {
       <div className="adm-nav__tabs">
         {tab("/admin", "Projects", pathname === "/admin" || pathname.startsWith("/admin/projects"))}
         {tab("/admin/team", "Team", pathname.startsWith("/admin/team"))}
+        {tab("/admin/festival", "Festival Posts", pathname.startsWith("/admin/festival"))}
         <Link href="/admin/enquiries" className={`adm-nav__tab ${pathname.startsWith("/admin/enquiries") ? "is-active" : ""}`}>
           Enquiries{unread > 0 && <span className="adm-nav__badge">{unread}</span>}
         </Link>

@@ -10,6 +10,7 @@ export default async function sitemap() {
     { path: "", priority: 1, changeFrequency: "weekly" },
     { path: "/work", priority: 0.9, changeFrequency: "weekly" },
     { path: "/services", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/festival-posts", priority: 0.8, changeFrequency: "weekly" },
     { path: "/about", priority: 0.7, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.8, changeFrequency: "yearly" },
   ];

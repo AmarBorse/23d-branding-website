@@ -68,12 +68,14 @@ export const site = {
   nav: [
     { label: "Work", href: "/work" },
     { label: "Services", href: "/services" },
+    { label: "Festival Posts", href: "/festival-posts" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
   footerNav: [
     { label: "Work", href: "/work" },
     { label: "Services", href: "/services" },
+    { label: "Festival Posts", href: "/festival-posts" },
     { label: "About us", href: "/about" },
     { label: "Contact us", href: "/contact" },
   ],
